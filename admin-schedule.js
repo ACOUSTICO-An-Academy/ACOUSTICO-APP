@@ -1,17 +1,12 @@
 
 // ACOUSTICO ADMIN CLASS SCHEDULE MANAGEMENT
 
-const scheduleForm =
-    document.getElementById("scheduleForm");
+const scheduleForm = document.getElementById("scheduleForm");
+const scheduleList = document.getElementById("scheduleList");
+const scheduleMessage = document.getElementById("scheduleMessage");
+const saveButton = document.getElementById("saveScheduleButton");
 
-const scheduleList =
-    document.getElementById("scheduleList");
-
-const scheduleMessage =
-    document.getElementById("scheduleMessage");
-
-const saveButton =
-    document.getElementById("saveScheduleButton");
+let editingScheduleId = null;
 
 // VERIFY ADMIN
 
@@ -42,61 +37,63 @@ window.auth.onAuthStateChanged(async function(user) {
     } catch (error) {
 
         console.error(error);
-
-        scheduleMessage.textContent =
-            "Admin verification failed.";
+        scheduleMessage.textContent = "Admin verification failed.";
 
     }
 
 });
 
-// SAVE NEW CLASS SCHEDULE
+// ADD OR UPDATE SCHEDULE
 
 scheduleForm.addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
-    const course =
-        document.getElementById("scheduleCourse").value;
-
-    const day =
-        document.getElementById("scheduleDay").value;
-
-    const time =
-        document.getElementById("scheduleTime").value.trim();
-
-    const teacher =
-        document.getElementById("scheduleTeacher").value.trim();
-
-    const room =
-        document.getElementById("scheduleRoom").value.trim();
+    const scheduleData = {
+        course: document.getElementById("scheduleCourse").value,
+        day: document.getElementById("scheduleDay").value,
+        time: document.getElementById("scheduleTime").value.trim(),
+        teacher: document.getElementById("scheduleTeacher").value.trim(),
+        room: document.getElementById("scheduleRoom").value.trim()
+    };
 
     saveButton.disabled = true;
     saveButton.textContent = "SAVING...";
 
     try {
 
-        await window.db.collection("schedules").add({
+        if (editingScheduleId) {
 
-            course: course,
-            day: day,
-            time: time,
-            teacher: teacher,
-            room: room,
-            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            await window.db.collection("schedules")
+                .doc(editingScheduleId)
+                .update(scheduleData);
 
-        });
+            scheduleMessage.textContent =
+                "Class schedule updated successfully!";
 
-        scheduleMessage.textContent =
-            "Class schedule saved successfully!";
+        } else {
+
+            scheduleData.createdAt =
+                firebase.firestore.FieldValue.serverTimestamp();
+
+            await window.db.collection("schedules")
+                .add(scheduleData);
+
+            scheduleMessage.textContent =
+                "Class schedule added successfully!";
+
+        }
 
         scheduleForm.reset();
+        editingScheduleId = null;
+
+        saveButton.textContent = "SAVE CLASS SCHEDULE";
 
         loadSchedules();
 
     } catch (error) {
 
-        console.error("Schedule Save Error:", error);
+        console.error(error);
 
         scheduleMessage.textContent =
             "Unable to save schedule. Please try again.";
@@ -104,13 +101,16 @@ scheduleForm.addEventListener("submit", async function(event) {
     } finally {
 
         saveButton.disabled = false;
-        saveButton.textContent = "SAVE CLASS SCHEDULE";
+
+        if (!editingScheduleId) {
+            saveButton.textContent = "SAVE CLASS SCHEDULE";
+        }
 
     }
 
 });
 
-// LOAD EXISTING SCHEDULES
+// LOAD SCHEDULES
 
 async function loadSchedules() {
 
@@ -137,7 +137,6 @@ async function loadSchedules() {
             const schedule = doc.data();
 
             const card = document.createElement("div");
-
             card.className = "dashboard-card";
 
             function addInfo(label, value) {
@@ -152,9 +151,7 @@ async function loadSchedules() {
             }
 
             const title = document.createElement("h3");
-
-            title.textContent = schedule.course;
-
+            title.textContent = schedule.course || "Class";
             card.appendChild(title);
 
             addInfo("Day", schedule.day);
@@ -162,13 +159,97 @@ async function loadSchedules() {
             addInfo("Teacher", schedule.teacher);
             addInfo("Room", schedule.room);
 
+            // EDIT BUTTON
+
+            const editButton = document.createElement("button");
+
+            editButton.textContent = "EDIT SCHEDULE";
+
+            editButton.style.marginTop = "10px";
+
+            editButton.addEventListener("click", function() {
+
+                document.getElementById("scheduleCourse").value =
+                    schedule.course || "";
+
+                document.getElementById("scheduleDay").value =
+                    schedule.day || "";
+
+                document.getElementById("scheduleTime").value =
+                    schedule.time || "";
+
+                document.getElementById("scheduleTeacher").value =
+                    schedule.teacher || "";
+
+                document.getElementById("scheduleRoom").value =
+                    schedule.room || "";
+
+                editingScheduleId = doc.id;
+
+                saveButton.textContent = "UPDATE CLASS SCHEDULE";
+
+                scheduleMessage.textContent =
+                    "Editing schedule. Make changes and press UPDATE.";
+
+                scheduleForm.scrollIntoView({
+                    behavior: "smooth"
+                });
+
+            });
+
+            card.appendChild(editButton);
+
+            // DELETE BUTTON
+
+            const deleteButton = document.createElement("button");
+
+            deleteButton.textContent = "DELETE SCHEDULE";
+            deleteButton.style.marginTop = "10px";
+
+            deleteButton.addEventListener("click", async function() {
+
+                const confirmation = confirm(
+                    "Are you sure you want to delete this class schedule?"
+                );
+
+                if (!confirmation) return;
+
+                try {
+
+                    await window.db.collection("schedules")
+                        .doc(doc.id)
+                        .delete();
+
+                    scheduleMessage.textContent =
+                        "Schedule deleted successfully!";
+
+                    if (editingScheduleId === doc.id) {
+                        scheduleForm.reset();
+                        editingScheduleId = null;
+                        saveButton.textContent = "SAVE CLASS SCHEDULE";
+                    }
+
+                    loadSchedules();
+
+                } catch (error) {
+
+                    console.error(error);
+
+                    alert("Unable to delete schedule.");
+
+                }
+
+            });
+
+            card.appendChild(deleteButton);
+
             scheduleList.appendChild(card);
 
         });
 
     } catch (error) {
 
-        console.error("Schedule Loading Error:", error);
+        console.error(error);
 
         scheduleList.textContent =
             "Unable to load class schedules.";
