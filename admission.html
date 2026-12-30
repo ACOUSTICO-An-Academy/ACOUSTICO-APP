@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Online Admission | AÇØUSTÎÇØ</title>
+
+    <link rel="stylesheet" href="auth.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <header class="dashboard-header">
+        <h1>AÇØUSTÎÇØ</h1>
+        <p>LEARN – PRACTICE – PERFORM – GROW</p>
+    </header>
+
+    <main class="dashboard-main">
+
+        <div class="welcome-section">
+            <h2>Online Admission</h2>
+            <p>Admission Session: 2027–2028</p>
+        </div>
+
+        <div class="dashboard-card">
+
+            <h3>Admission Application Form</h3>
+
+            <form id="admissionForm">
+
+                <label for="admissionName">Full Name</label>
+                <input
+                    type="text"
+                    id="admissionName"
+                    required
+                    placeholder="Enter your full name">
+
+                <label for="admissionEmail">Email Address</label>
+                <input
+                    type="email"
+                    id="admissionEmail"
+                    required
+                    placeholder="Enter your email">
+
+                <label for="admissionPhone">Mobile Number</label>
+                <input
+                    type="tel"
+                    id="admissionPhone"
+                    pattern="[6-9][0-9]{9}"
+                    maxlength="10"
+                    required
+                    placeholder="10 digit mobile number">
+
+                <label for="admissionCourse">Select Course</label>
+                <select id="admissionCourse" required>
+
+                    <option value="">Select Course</option>
+                    <option value="Acoustic Guitar">Acoustic Guitar</option>
+                    <option value="Electric Guitar">Electric Guitar</option>
+                    <option value="Ukulele">Ukulele</option>
+                    <option value="Tabla">Tabla</option>
+
+                </select>
+
+                <label for="paymentMethod">Payment Method</label>
+                <select id="paymentMethod" required>
+
+                    <option value="">Select Payment Method</option>
+                    <option value="Online">Online Payment</option>
+                    <option value="Cash">Cash Payment</option>
+
+                </select>
+
+                <div style="margin:20px 0; padding:15px; background:#211a35; border-radius:10px;">
+
+                    <h3>Admission Fee</h3>
+
+                    <p style="font-size:25px; color:#c69aff;">
+                        ₹290
+                    </p>
+
+                    <p style="font-size:12px; color:#d5cde5;">
+                        Admission Session: 2027–2028
+                    </p>
+
+                </div>
+
+                <button type="submit" class="logout-button">
+                    SUBMIT APPLICATION
+                </button>
+
+            </form>
+
+            <p id="admissionMessage"></p>
+
+        </div>
+
+        <a href="student-dashboard.html" class="back-link">
+            Back to Dashboard
+        </a>
+
+    </main>
+
+    <footer class="dashboard-footer">
+        <p>© 2027 AÇØUSTÎÇØ</p>
+        <p>An Academy Of Learning Music & Instruments</p>
+    </footer>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script src="firebase.js"></script>
+
+<script src="admission.js"></script>
+
+</body>
+</html>
