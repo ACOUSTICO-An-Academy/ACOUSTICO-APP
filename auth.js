@@ -28,9 +28,25 @@ if (registerForm) {
         try {
             const result = await window.auth.createUserWithEmailAndPassword(email, password);
 
-            await result.user.updateProfile({
-                displayName: name
-            });
+            
+await result.user.updateProfile({
+    displayName: name
+});
+
+// Save Student Profile in Firestore
+
+await window.db.collection("students")
+    .doc(result.user.uid)
+    .set({
+        name: name,
+        email: email,
+        phone: phone,
+        course: course,
+        session: "2027-2028"
+    });
+
+console.log("Student Profile Saved Successfully!");
+
 
             alert("Registration successful! Welcome to ACOUSTICO.");
 
