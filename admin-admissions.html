@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admission Management | AÇØUSTÎÇØ</title>
+
+    <link rel="stylesheet" href="auth.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <header class="dashboard-header">
+            <h2>AÇØUSTÎÇØ</h2>
+            <p>ADMISSION MANAGEMENT</p>
+        </header>
+
+        <a href="admin-dashboard.html" class="back-link">
+            ← Back to Admin Dashboard
+        </a>
+
+        <section class="dashboard-welcome">
+            <h2>Admission Applications</h2>
+            <p>Review and manage student applications.</p>
+        </section>
+
+        <p id="admissionAdminMessage">
+            Loading applications...
+        </p>
+
+        <div id="admissionList">
+
+            <!-- Applications will appear here -->
+
+        </div>
+
+        <p class="auth-footer">
+            LEARN – PRACTICE – PERFORM – GROW
+        </p>
+
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+    <script src="firebase.js"></script>
+    <script src="admin-admissions.js"></script>
+
+</body>
+</html>
