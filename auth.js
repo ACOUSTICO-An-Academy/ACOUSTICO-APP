@@ -58,7 +58,7 @@ if (loginForm) {
 
             alert("Login successful!");
 
-            window.location.href = "index.html";
+window.location.href = "student-dashboard.html";
 
         } catch (error) {
             alert("Login Error: " + error.message);
