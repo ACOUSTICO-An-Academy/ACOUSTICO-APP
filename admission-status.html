@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admission Status | AÇØUSTÎÇØ</title>
+
+    <link rel="stylesheet" href="auth.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <a href="student-dashboard.html" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+        <div class="auth-logo">
+            AÇØUSTÎÇØ
+        </div>
+
+        <h2>ADMISSION STATUS</h2>
+
+        <div class="auth-card">
+
+            <h3>My Admission Application</h3>
+
+            <p id="statusMessage">
+                Loading admission information...
+            </p>
+
+            <hr>
+
+            <p><strong>Student Name:</strong></p>
+            <p id="statusName">Loading...</p>
+
+            <p><strong>Course:</strong></p>
+            <p id="statusCourse">Loading...</p>
+
+            <p><strong>Session:</strong></p>
+            <p id="statusSession">Loading...</p>
+
+            <p><strong>Admission Fee:</strong></p>
+            <p id="statusFee">Loading...</p>
+
+            <p><strong>Payment Method:</strong></p>
+            <p id="statusPaymentMethod">Loading...</p>
+
+            <p><strong>Admission Status:</strong></p>
+            <p id="admissionStatus">Loading...</p>
+
+            <p><strong>Payment Status:</strong></p>
+            <p id="paymentStatus">Loading...</p>
+
+        </div>
+
+        <p class="auth-footer">
+            LEARN – PRACTICE – PERFORM – GROW
+        </p>
+
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+    <script src="firebase.js"></script>
+    <script src="admission-status.js"></script>
+
+</body>
+</html>
