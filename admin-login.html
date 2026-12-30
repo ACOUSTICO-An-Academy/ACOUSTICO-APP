@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | AÇØUSTÎÇØ</title>
+
+    <link rel="stylesheet" href="auth.css">
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <a href="index.html" class="back-link">
+            ← Back to Home
+        </a>
+
+        <div class="auth-logo">
+            AÇØUSTÎÇØ
+        </div>
+
+        <h2>ADMIN PORTAL</h2>
+
+        <div class="auth-card">
+
+            <h3>Administrator Login</h3>
+
+            <form id="adminLoginForm">
+
+                <label for="adminEmail">
+                    Admin Email
+                </label>
+
+                <input
+                    type="email"
+                    id="adminEmail"
+                    placeholder="Enter admin email"
+                    required
+                >
+
+                <label for="adminPassword">
+                    Admin Password
+                </label>
+
+                <input
+                    type="password"
+                    id="adminPassword"
+                    placeholder="Enter admin password"
+                    minlength="6"
+                    required
+                >
+
+                <button type="submit">
+                    ADMIN LOGIN
+                </button>
+
+            </form>
+
+            <p id="adminLoginMessage"></p>
+
+        </div>
+
+        <p class="auth-footer">
+            LEARN – PRACTICE – PERFORM – GROW
+        </p>
+
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+    <script src="firebase.js"></script>
+    <script src="admin-login.js"></script>
+
+</body>
+</html>
