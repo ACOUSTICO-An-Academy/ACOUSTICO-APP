@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | AÇØUSTÎÇØ</title>
+
+    <link rel="stylesheet" href="auth.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <header class="dashboard-header">
+            <h1>AÇØUSTÎÇØ</h1>
+            <p>LEARN – PRACTICE – PERFORM – GROW</p>
+        </header>
+
+        <main class="dashboard-main">
+
+            <div class="welcome-section">
+                <h2>My Student Profile</h2>
+                <p>Your registered academy information</p>
+            </div>
+
+            <div class="dashboard-card">
+
+                <h3>Personal Information</h3>
+
+                <p><strong>Full Name:</strong></p>
+                <p id="profileName">Loading...</p>
+
+                <p><strong>Email Address:</strong></p>
+                <p id="profileEmail">Loading...</p>
+
+                <p><strong>Mobile Number:</strong></p>
+                <p id="profilePhone">Loading...</p>
+
+                <p><strong>Enrolled Course:</strong></p>
+                <p id="profileCourse">Loading...</p>
+
+                <p><strong>Admission Session:</strong></p>
+                <p id="profileSession">Loading...</p>
+
+                <p id="profileMessage"></p>
+
+            </div>
+
+            <button
+                type="button"
+                class="logout-button"
+                onclick="location.href='student-dashboard.html'">
+
+                BACK TO DASHBOARD
+
+            </button>
+
+        </main>
+
+        <footer class="dashboard-footer">
+            <p>© 2027 AÇØUSTÎÇØ</p>
+            <p>An Academy Of Learning Music & Instruments</p>
+        </footer>
+
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+    <script src="firebase.js"></script>
+
+    <script src="student-profile.js"></script>
+
+</body>
+</html>
